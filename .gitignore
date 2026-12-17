@@ -1,0 +1,7 @@
+/build/
+*.o
+*.a
+*.exe
+/test_decomposition
+/test_bivariate
+.vscode/

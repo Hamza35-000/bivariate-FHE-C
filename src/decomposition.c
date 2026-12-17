@@ -11,6 +11,7 @@ void decompose_u64(
     for (unsigned i = LIMB_COUNT; i > 0; --i)
     {
         uint64_t r = a & MASK;
+
         a >>= LIMB_BITS;
 
         if (r >= BASE / 2)

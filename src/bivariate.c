@@ -1,4 +1,5 @@
 #include "bivariate.h"
+#include "normalization.h"
 
 void bivariate_decompose(
     const uint64_t *coeffs,
@@ -36,4 +37,29 @@ void bivariate_compose(
 
         coeffs[i] = compose_u64(digits);
     }
+}
+
+void bivariate_add_lazy(
+    const int32_t *a,
+    const int32_t *b,
+    size_t n,
+    int32_t *out
+)
+{
+    for (size_t i = 0; i < LIMB_COUNT * n; ++i)
+    {
+        out[i] = a[i] + b[i];
+    }
+}
+
+void bivariate_add(
+    const int32_t *a,
+    const int32_t *b,
+    size_t n,
+    int32_t *out
+)
+{
+    bivariate_add_lazy(a, b, n, out);
+
+    bivariate_normalize(out, n);
 }

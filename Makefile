@@ -2,22 +2,29 @@ CC = gcc
 CPPFLAGS = -Iinclude
 CFLAGS = -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror
 
+SOURCES = src/decomposition.c src/bivariate.c \
+          src/normalization.c
+
+HEADERS = $(wildcard include/*.h)
+
+TESTS = build/test_decomposition \
+        build/test_bivariate \
+        build/test_normalization
+
 .PHONY: all test clean
 
-all: build/test_decomposition build/test_bivariate
+all: $(TESTS)
 
 build:
 	mkdir -p build
 
-build/test_decomposition: src/decomposition.c tests/test_decomposition.c include/decomposition.h | build
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(filter %.c,$^) -o $@
-
-build/test_bivariate: src/decomposition.c src/bivariate.c tests/test_bivariate.c include/decomposition.h include/bivariate.h | build
+build/test_%: tests/test_%.c $(SOURCES) $(HEADERS) | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(filter %.c,$^) -o $@
 
 test: all
 	./build/test_decomposition
 	./build/test_bivariate
+	./build/test_normalization
 
 clean:
 	rm -rf build

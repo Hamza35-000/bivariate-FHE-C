@@ -3,14 +3,18 @@ CPPFLAGS = -Iinclude
 CFLAGS = -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror
 
 SOURCES = src/decomposition.c src/bivariate.c \
-          src/normalization.c src/polynomial.c
+          src/normalization.c src/polynomial.c \
+          src/modular.c src/crt.c src/ntt.c
 
 HEADERS = $(wildcard include/*.h)
 
 TESTS = build/test_decomposition \
         build/test_bivariate \
         build/test_normalization \
-        build/test_polynomial
+        build/test_polynomial \
+        build/test_modular \
+        build/test_crt \
+        build/test_ntt
 
 .PHONY: all test clean
 
@@ -23,10 +27,7 @@ build/test_%: tests/test_%.c $(SOURCES) $(HEADERS) | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(filter %.c,$^) -o $@
 
 test: all
-	./build/test_decomposition
-	./build/test_bivariate
-	./build/test_normalization
-	./build/test_polynomial
+	@set -e; for t in $(TESTS); do ./$$t; done
 
 clean:
 	rm -rf build

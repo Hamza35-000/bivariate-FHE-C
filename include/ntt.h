@@ -25,5 +25,10 @@ bool ntt_init(
     uint32_t q,
     uint32_t g
 );
+/* In place transforms on n reduced residues in natural order
+ * Ctx must have been initialized successfully
+ */
+void ntt_forward(const ntt_ctx *ctx, uint32_t *a);
 
+void ntt_inverse(const ntt_ctx *ctx, uint32_t *a);
 #endif

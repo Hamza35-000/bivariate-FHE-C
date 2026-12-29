@@ -10,8 +10,9 @@ Experimental C implementation of bivariate polynomial arithmetic for fully homom
 - Centered carry normalization.
 - Reference negacyclic polynomial multiplication modulo 2^64.
 - Modular arithmetic and two-prime CRT reconstruction.
-- Negacyclic NTT (in progress, parameter initialization implemented).
-- Unit tests.
+- Forward and inverse negacyclic NTT using radix-2 butterflies.
+- Bivariate polynomial multiplication using NTT and CRT.
+- Unit tests and comparison with reference multiplication.
 
 ## Build and test
 
@@ -23,9 +24,6 @@ make test
 
 ## Next steps
 
-- Forward and inverse negacyclic NTT.
-- Radix-2 NTT optimization.
-- NTT-based bivariate polynomial multiplication.
 - Performance benchmarks.
 
 ## References
@@ -35,6 +33,6 @@ make test
 
 ## Status
 
-Work in progress. 
+Work in progress.
 This is an experimental arithmetic prototype.
-The modular backend assumes valid prime moduli and is neither optimized nor constant-time yet
+The modular backend assumes valid prime moduli and is not yet fully optimized or constant-time.
